@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 6分割の万華鏡モチーフ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFF4FA3" android:pathData="M54,54 L54,26 L68,46 Z" />
+    <path android:fillColor="#FFFFB347" android:pathData="M54,54 L78,40 L72,64 Z" />
+    <path android:fillColor="#FFF7F052" android:pathData="M54,54 L78,68 L56,74 Z" />
+    <path android:fillColor="#FF5BE38A" android:pathData="M54,54 L54,82 L40,62 Z" />
+    <path android:fillColor="#FF4FC3F7" android:pathData="M54,54 L30,68 L36,44 Z" />
+    <path android:fillColor="#FFB388FF" android:pathData="M54,54 L30,40 L52,34 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,49 a5,5 0 1,1 -0.01,0 Z" />
+</vector>
