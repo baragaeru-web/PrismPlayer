@@ -4,7 +4,11 @@ name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -32,7 +36,36 @@ jobs:
           chmod +x ./gradlew
           ./gradlew :app:assembleDebug --no-daemon
 
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk PrismPlayer.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: PrismPlayer-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: PrismPlayer.apk
+
+      # スマホから直接ダウンロードできるよう「リリース」に置く
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Prism Player 最新版
+          make_latest: true
+          files: PrismPlayer.apk
+          body: |
+            スマホでこのページを開き、下の「PrismPlayer.apk」をタップしてダウンロード → インストールしてください。
+            (ビルド: ${{ github.sha }})
+
+      # apk ブランチにも保存(git で取り出せるように)
+      - name: Save APK to apk branch
+        run: |
+          mkdir -p /tmp/out && cp PrismPlayer.apk /tmp/out/
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan apk-tmp
+          git rm -rf -q --cached .
+          git clean -fdxq
+          cp /tmp/out/PrismPlayer.apk .
+          git add PrismPlayer.apk
+          git commit -q -m "APK ${GITHUB_SHA::7}"
+          git push -f origin apk-tmp:apk
